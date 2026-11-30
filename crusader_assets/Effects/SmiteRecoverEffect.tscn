@@ -39,8 +39,8 @@ _data = {
 
 [node name="Dust" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(-48, -12)
-rotation = 1.8325957
+position = Vector2(0, -15)
+rotation = 2.0943952
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_ul4tx")
 hframes = 4
@@ -48,8 +48,8 @@ frame = 1
 
 [node name="Dust2" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(-48, -12)
-rotation = 1.8325957
+position = Vector2(-48, -15)
+rotation = 1.7453293
 scale = Vector2(1.9999999, 1.9999999)
 texture = ExtResource("2_ul4tx")
 hframes = 4

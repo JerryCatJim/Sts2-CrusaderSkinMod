@@ -1,5 +1,6 @@
 using CrusaderSkin.Code.Audio;
 using CrusaderSkin.Code.ModConfig;
+using CrusaderSkin.Code.VFX;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Combat;
@@ -204,60 +205,60 @@ public static class CrusaderHelper
         ClearLastRecoverEffectAndSfx(nCreature, animName);
 
         string effectPath = "";
+        VFXUtil.EffectPaths.TryGetValue(animName, out effectPath);
         bool shouldBackContainer = false;
         bool useCenterPos = false;
         switch (animName)
         {
             case "CardPlay/Smite":
-                effectPath = "res://crusader_assets/Effects/SmiteEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/SmiteEffect.tscn";
                 break;
             case "CardPlay/Smite_Recover":
-                effectPath = "res://crusader_assets/Effects/SmiteRecoverEffect.tscn";
-                shouldBackContainer = true;
+                //effectPath = "res://crusader_assets/Effects/SmiteRecoverEffect.tscn";
                 break;
             case "CardPlay/Accus_Recover":
             case "CardPlay/Heal_Recover":
-                effectPath = "res://crusader_assets/Effects/ScriptureRecoverEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/ScriptureRecoverEffect.tscn";
                 break;
             case "CardPlay/Holy_Recover":
-                effectPath = "res://crusader_assets/Effects/HolyRecoverEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/HolyRecoverEffect.tscn";
                 break;
             case "CardPlay/Reap":
-                effectPath = "res://crusader_assets/Effects/ReapEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/ReapEffect.tscn";
                 break;
             case "CardPlay/Bulwark":
             case "CardPlay/Tenacity":
-                effectPath = "res://crusader_assets/Effects/BulwarkEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/BulwarkEffect.tscn";
                 shouldBackContainer = true;
                 useCenterPos = true;
                 break;
             case "CardPlay/Tenacity_Recover":
-                effectPath = "res://crusader_assets/Effects/BannerRecoverEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/BannerRecoverEffect.tscn";
                 shouldBackContainer = true;
                 break;
             case "CardPlay/Insp":
-                effectPath = "res://crusader_assets/Effects/InspEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/InspEffect.tscn";
                 shouldBackContainer = true;
                 break;
             case "CardPlay/Insp_Recover":
-                effectPath = "res://crusader_assets/Effects/BannerRecoverEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/BannerRecoverEffect.tscn";
                 shouldBackContainer = true;
                 break;
             case "CardPlay/Rally":
-                effectPath = "res://crusader_assets/Effects/RallyEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/RallyEffect.tscn";
                 break;
             case "CardPlay/Rally_Recover":
-                effectPath = "res://crusader_assets/Effects/BannerRecoverEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/BannerRecoverEffect.tscn";
                 shouldBackContainer = true;
                 break;
             case "CardPlay/Stun":
-                effectPath = "res://crusader_assets/Effects/StunEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/StunEffect.tscn";
                 break;
             case "CardPlay/Stun_Recover":
-                effectPath = "res://crusader_assets/Effects/StunRecoverEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/StunRecoverEffect.tscn";
                 break;
             case "CardPlay/Mercy":
-                effectPath = "res://crusader_assets/Effects/MercyEffect.tscn";
+                //effectPath = "res://crusader_assets/Effects/MercyEffect.tscn";
                 shouldBackContainer = true;
                 break;
             default:
@@ -278,8 +279,13 @@ public static class CrusaderHelper
     private static readonly Dictionary<NCreature, LastEffect> _lastEffects = new();
     private static void LoadEffect(string animName, string effectPath, NCreature nCreature, bool shouldBackContainer, bool useCenterPos)
     {
-        Node2D effectNode = PreloadManager.Cache.GetScene(effectPath).Instantiate<Node2D>();
-        if (effectNode == null) return;
+        //Node2D effectNode = PreloadManager.Cache.GetScene(effectPath).Instantiate<Node2D>();
+        Node2D effectNode = VFXUtil.GetVFXNode(effectPath);
+        if (effectNode == null)
+        {
+            Log.Error($"[Crusader Skin] {animName} effect load failed in Combat.");
+            return;
+        }
 
         if (effectNode != null && effectNode.GetParent() == null && NCombatRoom.Instance != null && nCreature != null)
         {
@@ -310,7 +316,7 @@ public static class CrusaderHelper
             AnimPlayer.AnimationFinished += (animName) =>
             {
                 //每次都是新生成的特效结点，不用判断是否重复连接信号
-                if (effectNode != null && !effectNode.IsQueuedForDeletion())
+                if (GodotObject.IsInstanceValid(effectNode) && !effectNode.IsQueuedForDeletion())
                 {
                     effectNode.QueueFreeSafely();
                 }

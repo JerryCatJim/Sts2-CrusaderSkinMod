@@ -19,17 +19,18 @@ public static class RitsuLibModConfig
 	{
 		["CardVolumeOffset"] = 0,
 		["PlayCardSfx"] = true,
-        ["InterruptRecoverSfx"] = true,
-        ["PlayCardAnims"] = true,
-        ["PlayCardVfx"] = true,
-        ["PlaySmiteRecoverVfx"] = true,
-        ["UseLowHealthIdle"] = true,
+		["InterruptRecoverSfx"] = true,
+		["PlayCardAnims"] = true,
+		["PlayCardVfx"] = true,
+		["PlaySmiteRecoverVfx"] = true,
+		["UseLowHealthIdle"] = true,
 		["SwitchBannerImmediately"] = false,
-        ["SwitchScriptureImmediately"] = false,
-        ["ShowTeammateCardSelectAnim"] = true,
+		["SwitchScriptureImmediately"] = false,
+		["ShowTeammateCardSelectAnim"] = true,
 		["ShowHitAnimIfFullyBlocked"] = false,
-        ["CurrentSkin"] = "Default"  //注意，dropdown的selected返回的居然是options的label(value)而不是value(key)
-    };
+		["CurrentSkin"] = "Default",  //注意，dropdown的selected返回的居然是options的label(value)而不是value(key)
+		["PreloadVFXOnGameLaunch"] = true
+	};
 
 	private static string DataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SlayTheSpire2", ModId);
 
@@ -74,7 +75,7 @@ public static class RitsuLibModConfig
 
         RLMCSection cardSfxSec = new RLMCSection();
         cardSfxSec.id = "card_sfx";
-        cardSfxSec.title = SimpleLocUtil.Simple("卡牌音效", "Card Sfx");
+        cardSfxSec.title = SimpleLocUtil.Simple("卡牌音效", "Card SFX");
         SliderEntry sliderEntry = new SliderEntry();
         sliderEntry.id = "CardVolumeOffset";
         sliderEntry.key = sliderEntry.id;
@@ -87,19 +88,19 @@ public static class RitsuLibModConfig
         ToggleEntry toggle0 = new ToggleEntry();
 		toggle0.id = "PlayCardSfx";
 		toggle0.key = toggle0.id;
-        toggle0.label = SimpleLocUtil.Simple("播放卡牌音效", "Play Card Sfx");
+        toggle0.label = SimpleLocUtil.Simple("播放卡牌音效", "Play Card SFX");
         toggle0.description = SimpleLocUtil.Simple("关闭后会恢复至原版游戏默认攻击音效", "If unchecked, attack cards will use the original SFX.");
         cardSfxSec.entries.Add(toggle0);
         ToggleEntry toggle1 = new ToggleEntry();
         toggle1.id = "InterruptRecoverSfx";
         toggle1.key = toggle1.id;
-        toggle1.label = SimpleLocUtil.Simple("播放新动画时立刻打断收尾动画的音效", "Interrupt Recover Sfx When Playing New Anims");
-        toggle1.description = SimpleLocUtil.Simple("关闭后不会打断收尾动画音效", "If unchecked, recover Sfx will not be interrupted.");
+        toggle1.label = SimpleLocUtil.Simple("播放新动画时立刻打断收尾动画的音效", "Interrupt Recover SFX When Playing New Anims");
+        toggle1.description = SimpleLocUtil.Simple("关闭后不会打断收尾动画音效", "If unchecked, recover SFX will not be interrupted.");
         cardSfxSec.entries.Add(toggle1);
 
         RLMCSection cardVfxSec = new RLMCSection();
         cardVfxSec.id = "card_vfx";
-        cardVfxSec.title = SimpleLocUtil.Simple("卡牌动画和特效", "Card Anim And Vfx");
+        cardVfxSec.title = SimpleLocUtil.Simple("卡牌动画和特效", "Card Anim And VFX");
         ToggleEntry toggle2 = new ToggleEntry();
         toggle2.id = "PlayCardAnims";
         toggle2.key = toggle2.id;
@@ -109,13 +110,13 @@ public static class RitsuLibModConfig
         ToggleEntry toggle3 = new ToggleEntry();
         toggle3.id = "PlayCardVfx";
         toggle3.key = toggle3.id;
-        toggle3.label = SimpleLocUtil.Simple("播放卡牌特效", "Play Card Vfx");
+        toggle3.label = SimpleLocUtil.Simple("播放卡牌特效", "Play Card VFX");
         toggle3.description = SimpleLocUtil.Simple("关闭后不会播放卡牌的打出特效", "If unchecked, card play VFX wil not play.");
         cardVfxSec.entries.Add(toggle3);
         ToggleEntry toggle4 = new ToggleEntry();
         toggle4.id = "PlaySmiteRecoverVfx";
         toggle4.key = toggle4.id;
-        toggle4.label = SimpleLocUtil.Simple("播放惩击收尾动画特效", "Play Smite Recover Anim Vfx");
+        toggle4.label = SimpleLocUtil.Simple("播放惩击收尾动画特效", "Play Smite Recover Anim VFX");
         toggle4.description = SimpleLocUtil.Simple("关闭后不会播放惩击收尾动画的特效", "If unchecked, smite recover anim VFX wil not play.");
         cardVfxSec.entries.Add(toggle4);
 
@@ -153,10 +154,21 @@ public static class RitsuLibModConfig
         toggle9.description = SimpleLocUtil.Simple("开启后完全格挡伤害时也会播放受击动画", "If checked, hit anim will play even if damage is fully blocked.");
         animSec.entries.Add(toggle9);
 
+        RLMCSection preloadVFXSec = new RLMCSection();
+        preloadVFXSec.id = "preload_vfx";
+        preloadVFXSec.title = SimpleLocUtil.Simple("预加载特效", "Preload VFX");
+        ToggleEntry toggle10 = new ToggleEntry();
+        toggle10.id = "PreloadVFXOnGameLaunch";
+        toggle10.key = toggle10.id;
+        toggle10.label = SimpleLocUtil.Simple("启动游戏时预加载特效", "Preload VFX On Game Launch");
+        toggle10.description = SimpleLocUtil.Simple("关闭后不会预加载特效，可能在每种特效首次播放时短暂卡顿", "If unchecked, VFX will not be preloaded, potentially causing a brief stutter the first time each unique VFX is played.");
+        preloadVFXSec.entries.Add(toggle10);
+
         mainPage.sections.Add(skinChangeSec);
         mainPage.sections.Add(cardSfxSec);
         mainPage.sections.Add(cardVfxSec);
         mainPage.sections.Add(animSec);
+        mainPage.sections.Add(preloadVFXSec);
         configEntity.pages.Add(mainPage);
 		return JsonSerializer.Serialize(configEntity);
 	}

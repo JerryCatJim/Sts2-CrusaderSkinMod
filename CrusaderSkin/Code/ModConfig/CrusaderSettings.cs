@@ -14,6 +14,7 @@ public static class CrusaderSettings
     public static bool ShowTeammateCardSelectAnim => RitsuLibModConfig.GetRitsuLibSettingBool("ShowTeammateCardSelectAnim");
     public static bool ShowHitAnimIfFullyBlocked => RitsuLibModConfig.GetRitsuLibSettingBool("ShowHitAnimIfFullyBlocked");
     public static string CurrentSkin => RitsuLibModConfig.GetRitsuLibSettingString("CurrentSkin"); //返回的居然是options的label(value)而不是value(key)
+    public static bool PreloadVFXOnGameLaunch => RitsuLibModConfig.GetRitsuLibSettingBool("PreloadVFXOnGameLaunch");
 
     public static bool ToggleEnabled(string key)
     {
