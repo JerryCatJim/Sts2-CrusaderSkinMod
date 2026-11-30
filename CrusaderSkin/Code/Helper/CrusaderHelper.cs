@@ -283,7 +283,7 @@ public static class CrusaderHelper
         Node2D effectNode = VFXUtil.GetVFXNode(effectPath);
         if (effectNode == null)
         {
-            Log.Error($"[Crusader Skin] {animName} effect load failed in Combat.");
+            Log.Error($"[CrusaderSkin] {animName} effect load failed in Combat.");
             return;
         }
 

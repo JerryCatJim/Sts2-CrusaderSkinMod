@@ -30,7 +30,7 @@ public class Entry
     {
         if (!CrusaderSettings.PreloadVFXOnGameLaunch)
         {
-            Log.Info($"[Crusader Skin] VFX will not preload.");
+            Log.Info($"[CrusaderSkin] VFX will not preload.");
             return;
         }
 
@@ -49,7 +49,7 @@ public class Entry
             }
             else
             {
-                Log.Warn($"[Crusader Skin] {pathPairs.Key} VFX preload failed.");
+                Log.Warn($"[CrusaderSkin] {pathPairs.Key} VFX preload failed.");
             }
         }
         Log.Info($"[CrusaderSkin] successfully preloaded VFXs : {count} (should be 12).");
